@@ -7,7 +7,7 @@ pipeline {
     stages {
         stage('git checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/Jan-stan/maven-java-sample-app.git'
+                git branch: 'master', url: 'https://github.com/sanoop-sajeevan/java-maven-project.git'
             }
         }
         stage('compile') {
@@ -25,7 +25,7 @@ pipeline {
             steps {
                script {
                     // Docker image details
-                    def dockerImage = 'janstan94/maven-java-sample-app'
+                    def dockerImage = 'sanoopsanu/maven-java-sample-app'
                     def dockerTag = 'latest'
 
                     // Docker login
@@ -45,7 +45,7 @@ pipeline {
             steps {
                 script {
                     // Pull and run the Docker container
-                    def dockerImage = 'janstan94/maven-java-sample-app'
+                    def dockerImage = 'sanoopsanu/maven-java-sample-app'
                     def dockerTag = 'latest'
                     bat "docker pull ${dockerImage}:${dockerTag}"
                     bat "docker run -d -p 8001:8001 --name maven-app ${dockerImage}:${dockerTag}"
